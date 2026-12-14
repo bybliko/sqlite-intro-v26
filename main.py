@@ -55,6 +55,16 @@ def main():
             "SELECT * FROM campaigns ORDER BY value DESC, id ASC"
         ))
 
+        connection.execute("UPDATE campaigns SET value = ? WHERE id = ?", (13, 1))
+        show_rows("После изменения количества волонтёров у записи № 1", connection.execute(
+            "SELECT * FROM campaigns WHERE id = ?", (1,)
+        ))
+
+        connection.execute("DELETE FROM campaigns WHERE id = ?", (8,))
+        show_rows("После удаления записи № 8", connection.execute(
+            "SELECT * FROM campaigns ORDER BY id"
+        ))
+
 
 if __name__ == "__main__":
     main()
