@@ -17,6 +17,12 @@ DATA = [
 ]
 
 
+def show_rows(title, rows):
+    print(f"\n{title}")
+    for row in rows:
+        print(row)
+
+
 def main():
     database = Path(__file__).resolve().with_name("app.db")
     with closing(sqlite3.connect(database)) as connection, connection:
@@ -34,6 +40,20 @@ def main():
                 "INSERT INTO campaigns (name, category, value) VALUES (?, ?, ?)",
                 DATA,
             )
+        show_rows("Все записи", connection.execute(
+            "SELECT * FROM campaigns ORDER BY id"
+        ))
+        show_rows("Выбранная категория — Экология", connection.execute(
+            "SELECT * FROM campaigns WHERE category = ? ORDER BY id",
+            ("Экология",),
+        ))
+        show_rows("Фильтр — больше 10 волонтёров", connection.execute(
+            "SELECT * FROM campaigns WHERE value > ? ORDER BY id",
+            (10,),
+        ))
+        show_rows("Сортировка — по убыванию числа волонтёров", connection.execute(
+            "SELECT * FROM campaigns ORDER BY value DESC, id ASC"
+        ))
 
 
 if __name__ == "__main__":
